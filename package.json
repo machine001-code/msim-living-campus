@@ -1,0 +1,14 @@
+{
+  "name": "msim-living-campus",
+  "version": "1.1.4",
+  "private": true,
+  "description": "A browser-based master's-only life and academic career simulator.",
+  "scripts": {
+    "test": "npm run build && node tests/validate-data.cjs && node tests/master-scope.cjs && node tests/enrichment-electives-smoke.cjs && node tests/creative-core-smoke.cjs && node tests/core-pool-smoke.cjs && node tests/runtime-smoke.cjs && node tests/feature-smoke.cjs && node tests/quest-v1.cjs && node tests/calendar-achievement-smoke.cjs && node tests/integration-smoke.cjs && node tests/standalone-smoke.cjs",
+    "serve": "python3 -m http.server 4173",
+    "build": "node scripts/build-standalone.cjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

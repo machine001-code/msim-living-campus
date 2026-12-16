@@ -1,0 +1,33 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const root = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+assert.ok(!/<script\s+src=/i.test(html), 'Standalone index must not depend on external JavaScript files');
+assert.ok(!/<link\s+rel=["']stylesheet["']\s+href=/i.test(html), 'Standalone index must not depend on external CSS files');
+assert.ok(html.includes('data-bundled-from="src/data-institutions.js"'), 'BSIM campus catalog must be bundled');
+assert.ok(html.includes('data-bundled-from="src/ui/integration.js"'), 'Campus UI integration must be bundled');
+assert.ok(html.includes('data-bundled-from="src/data-cohort.js"'), 'Cohort data must be bundled');
+assert.ok(html.includes('data-bundled-from="src/systems/cohort-engine.js"'), 'Cohort engine must be bundled');
+assert.ok(html.includes('data-bundled-from="src/systems/campus-calendar.js"'), 'Campus Calendar engine must be bundled');
+assert.ok(html.includes('campusLoadStatus'), 'Campus load status must be visible if initialization fails');
+const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m => m[2].trim());
+assert.ok(scripts.length >= 9, `Expected core plus bundled modules, found ${scripts.length}`);
+for (const [, attrs, source] of scripts) {
+  assert.doesNotThrow(() => new Function(source), `Invalid inline script ${attrs}`);
+}
+const dataScript = scripts.find(m => m[1].includes('src/data-institutions.js'));
+assert.ok(dataScript, 'Bundled institution data script missing');
+const vm = require('node:vm');
+const context = { window: {} };
+vm.runInNewContext(dataScript[2], context, { timeout: 3000 });
+assert.equal(context.window.MSIM_INSTITUTION_CATALOG.length, 16, 'Standalone bundle must contain all sixteen BSIM campuses');
+const integrationIndex = scripts.findIndex(m => m[1].includes('src/ui/integration.js'));
+const calendarIndex = scripts.findIndex(m => m[1].includes('src/systems/campus-calendar.js'));
+const cohortEngineIndex = scripts.findIndex(m => m[1].includes('src/systems/cohort-engine.js'));
+const cohortDataIndex = scripts.findIndex(m => m[1].includes('src/data-cohort.js'));
+const institutionIndex = scripts.findIndex(m => m[1].includes('src/data-institutions.js'));
+assert.ok(institutionIndex < integrationIndex, 'Campus data must load before UI integration');
+assert.ok(cohortDataIndex < cohortEngineIndex && cohortEngineIndex < integrationIndex, 'Cohort data and engine must load before UI integration');
+assert.ok(calendarIndex >= 0 && calendarIndex < integrationIndex, 'Campus Calendar engine must load before UI integration');
+console.log(`Standalone smoke passed: ${scripts.length} inline scripts, embedded CSS, ${context.window.MSIM_INSTITUTION_CATALOG.length} BSIM campuses, and bundled cohort engine.`);

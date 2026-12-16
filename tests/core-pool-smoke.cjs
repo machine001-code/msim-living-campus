@@ -1,0 +1,10 @@
+const fs=require('node:fs');const path=require('node:path');const assert=require('node:assert/strict');
+const shell=fs.readFileSync(path.join(__dirname,'..','src','app-shell.html'),'utf8');
+assert.match(shell,/coreCredits:9/,'program Core credit requirement must be explicit');
+assert.match(shell,/function coreCreditsEarned\(\)/);
+assert.match(shell,/coreCredits>=coreRequired/,'Core audit must use credits, not every course in pool');
+assert.match(shell,/Core Course Pool/);
+assert.match(shell,/tpl\.core\.length/,'UI should explain that the pool contains selectable alternatives');
+assert.match(shell,/family==='arts'\)return 'elective'/,'art and film classes must remain electives');
+assert.match(shell,/category==='enrichment'/,'wine/cooking/sports classes must remain enrichment electives');
+console.log('Per-program Core pools and Other Electives smoke passed.');

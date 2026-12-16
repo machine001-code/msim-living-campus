@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 2,
+  "generator": "MSIM local deterministic SVG portrait generator",
+  "visualStyle": "Unified editorial vector portrait: warm neutral backgrounds, restrained forest/clay/slate palette, consistent dark outlines, flat fills, no gradients, no remote images.",
+  "skinTones": ["#F4D8C2", "#E9C2A3", "#DCA17F", "#C98565", "#A9684E", "#80513F", "#F0CDB3", "#B9785E"],
+  "hairColors": ["#282522", "#47362D", "#654936", "#8C5B3D", "#B88755", "#D0B477", "#6E7774", "#4E5D63"],
+  "hairStyles": ["crop", "bob", "long", "curls", "bun", "locs", "sidepart", "shaved"],
+  "eyeColors": ["#2D3C3A", "#4D5C4E", "#6B4A38", "#4C5968", "#392E2A"],
+  "accessories": ["none", "glasses", "round-glasses", "earrings", "headphones"],
+  "outfitPalettes": 8,
+  "backgroundPalettes": 6,
+  "faceVariations": 4,
+  "cosmeticFrames": ["none", "leaf", "scholar", "research", "explorer", "platinum"],
+  "deterministicNpcIdentity": "NPC avatars are generated from stable IDs so they remain visually consistent across renders.",
+  "migration": "Legacy version-1 avatars are regenerated from their original seed using the unified version-2 visual style."
+}
