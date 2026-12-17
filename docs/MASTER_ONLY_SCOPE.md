@@ -1,6 +1,6 @@
 # Master's-only product scope
 
-MSIM models one degree level: the master's degree. All 27 selectable program profiles are master's programs.
+MSIM models one degree level: the master's degree. All 39 selectable program profiles are master's programs.
 
 - Undergraduate background and prior GPA are inputs describing the student's preparation before entering the master's program. They do not activate undergraduate gameplay.
 - RA, TA, Grader, seminars, coursework, research projects, and campus life take place during the master's program.

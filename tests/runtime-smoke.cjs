@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 
 const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'src', 'app-shell.html'), 'utf8');
-const script = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter((m) => !/\bsrc=/i.test(m[1]) && !/data-msim-bootstrap/i.test(m[1]) && m[2].trim()).map((m) => m[2]).join('\n');
+const script = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter((m) => !/\bsrc=/i.test(m[1]) && !/data-msim-bootstrap|data-msim-i18n/i.test(m[1]) && m[2].trim()).map((m) => m[2]).join('\n');
 
 const elements = new Map();
 function element(id) {
@@ -63,15 +63,15 @@ assert.equal(state.ap, 7, 'base AP should be 7 in a normal teaching month');
 assert.equal(api.courseCategory({id:'ART510',family:'arts',category:'creative'}),'elective','creative arts must remain an ordinary elective');
 assert.equal(api.courseAllowedForProgram({id:'ART510',family:'arts',category:'creative',credits:3}),true,"creative electives should be available in a Master's program");
 
-for (const courseId of ['QNT510', 'MATH510', 'FIN510']) api.registerCourse(courseId);
-assert.equal(state.enrolled.filter((entry) => entry.status === 'in_progress').length, 3);
-for (const courseId of ['QNT510', 'MATH510', 'FIN510']) {
-  api.studyCourse(courseId);
-  api.studyCourse(courseId);
+for (const courseId of ['QNT510', 'MATH510', 'FIN510', 'COMP510']) api.registerCourse(courseId);
+assert.equal(state.enrolled.filter((entry) => entry.status === 'in_progress').length, 4);
+for (let round = 0; round < 3; round += 1) {
+  for (const courseId of ['QNT510', 'MATH510', 'FIN510', 'COMP510']) api.studyCourse(courseId);
+  if (round < 2) api.advanceMonth();
 }
-for (let month = 0; month < 5; month += 1) api.advanceMonth();
+for (let month = 0; month < 3; month += 1) api.advanceMonth();
 assert.equal(state.month, 6);
-assert.equal(api.creditsEarned(), 9, 'core courses should earn credits once completed');
+assert.equal(api.creditsEarned(), 12, 'MFE core courses should earn credits once completed');
 assert.ok(api.degreeAudit().coreComplete, 'MFE core requirements should be complete');
 assert.ok(api.gpa() >= 3.2, 'deterministic test GPA should be at least 3.2');
 

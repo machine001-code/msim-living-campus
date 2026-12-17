@@ -1,0 +1,21 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'src','app-shell.html'),'utf8');
+const script=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!/\bsrc=/i.test(m[1])&&!/data-msim-bootstrap|data-msim-i18n/i.test(m[1])&&m[2].trim()).map(m=>m[2]).join('\n');
+const els=new Map();function el(id){if(!els.has(id))els.set(id,{id,value:'',innerHTML:'',textContent:'',files:[],style:{},classList:{add(){},remove(){},toggle(){},contains(){return false}},addEventListener(){},click(){},focus(){}});return els.get(id)}
+const document={getElementById:el,querySelector(){return el('q')},querySelectorAll(){return []},createElement(){return el('created')},body:el('body')};
+const store=new Map(),localStorage={getItem(k){return store.get(k)||null},setItem(k,v){store.set(k,v)},removeItem(k){store.delete(k)}};
+const context={document,console,Math,Date,JSON,localStorage,Blob:function(){},URL:{createObjectURL(){return''},revokeObjectURL(){}},FileReader:function(){},confirm(){return true},setTimeout(){},clearTimeout(){},globalThis:null};context.globalThis=context;
+vm.runInNewContext(`${script}\nglobalThis.__MSIM_API__={getState:()=>S,startGame,registerCourse,attendCourse,submitCoursework,gradeTerm,rateCourse,courseInstructor,professorCourseRating};`,context,{timeout:5000});
+vm.runInNewContext(fs.readFileSync(path.join(root,'src/data-institutions.js'),'utf8'),context,{timeout:3000});
+const api=context.__MSIM_API__;
+el('universitySelect').value='bsim-campus-northbridge-institute-of-technology';el('programSelect').value='MFE';el('durationSelect').value='18';el('backgroundSelect').value='finance';el('playerName').value='Course Experience';el('priorGpa').value='3.65';el('goalSelect').value='exploration';el('aidRate').value='0.25';
+api.startGame();const state=api.getState();state.seed=11;
+api.registerCourse('QNT510');
+const enrol=state.enrolled.find(x=>x.courseId==='QNT510');assert.ok(enrol.instructorId,'registered course must store an instructor');
+assert.ok(api.courseInstructor({family:'quantfinance'}),'quant finance course must resolve to faculty');
+api.attendCourse('QNT510');assert.equal(enrol.attendanceCount,1);
+api.submitCoursework('QNT510');assert.equal(enrol.courseworkScores.length,1);assert.ok(enrol.courseworkScores[0]>=45&&enrol.courseworkScores[0]<=99);
+api.gradeTerm({start:1,label:'Fall 1'});
+const completed=state.completed.find(x=>x.courseId==='QNT510');assert.ok(completed.professorId);assert.equal(completed.attendanceCount,1);assert.ok(completed.courseworkAverage>=45);
+api.rateCourse('QNT510',5);assert.equal(state.courseEvaluations.length,1);assert.equal(api.professorCourseRating(completed.professorId).average,5);
+console.log('Course experience passed: instructor assignment, attendance, coursework, grade integration, transcript metadata and professor feedback.');

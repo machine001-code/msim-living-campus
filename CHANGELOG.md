@@ -1,5 +1,109 @@
 # Changelog
 
+## 1.9.0 — Graduate Classroom Experience
+- Added 12-week topic and reading outlines to every course, adapted by discipline family.
+- Added discipline-specific Problem Set, Midterm, Group Project and Final assessment plans with weights totaling 100%.
+- Added assessment submission windows tied to the simulated academic term; each submission uses one Action Point.
+- Added course syllabus preview before registration and a Syllabus action in the active course schedule.
+- Added professor grading profiles alongside teaching profiles; instructor grading and teaching characteristics contribute to assessment scores, with explicit rubric approaches and submission feedback.
+- Incorporated submitted assessment results into final course scores and recorded assessment summaries and individual scores in transcript records.
+- Preserved old-save compatibility for enrollments without assessment records.
+- Preserved 39 Master's programs, 212 courses, program-specific Core pools, unique capstones, cross-disciplinary PhD destinations and Master's-only scope.
+
+
+## 1.8.0 — Curriculum Sequencing and Unique Capstones
+- Added prerequisite closure to the Core Course Pool for all 39 Master's programs.
+- Added a prerequisite-aware recommended sequence (Foundations → Methods & Core Theory → Advanced Core Options) to the Academic Center; sequence remains advisory.
+- Assigned a unique six-credit capstone to every program (39 unique capstones, no shared capstone IDs).
+- Added 18 program-specific capstone course records, including dedicated Accounting, Marketing, Data Science, Operations Research, Supply Chain, Information Systems, Engineering Management, Applied Economics, Public Administration, International Affairs, Statistics, Applied Mathematics, Mathematics, Computational Social Science, Biostatistics, Quantitative Economics, Financial Engineering and Financial Economics projects.
+- Restricted capstone registration to the final six months, after Core completion and the pre-capstone credit threshold.
+- Improved course-to-instructor assignment for specialist finance, economics, policy, computing, engineering and social-science courses.
+- Preserved 39 Master's programs, bilingual interface, cross-disciplinary PhD destination and all prior systems.
+
+
+## 1.7.0 — Real-World-Informed Individual Master's Curricula
+- Replaced family-only Core templates with individually defined Core Course Pools for all 39 Master's programs.
+- Added a program focus statement, a 9- or 12-credit Core threshold, a selectable pool of eligible courses and a designated capstone for every program.
+- Added 17 dedicated six-credit capstone/project courses for management, MBA, MFin, CS, MPH, HCI, AI, cybersecurity, robotics, urban planning, development, education, social work, journalism, architecture, hospitality and environmental sustainability; also added Environmental Economics & Policy as a supporting elective.
+- Added advanced-course prerequisite chains and prerequisite-aware registration based on previously completed coursework.
+- Corrected Core/elective accounting so Core and capstone credits cannot be double-counted; Core credits above the minimum reduce ordinary-elective requirements.
+- Restricted other programs' capstones from being taken as cross-disciplinary electives; other programs' specialization electives remain subject to the bridge-credit cap.
+- Added real-world curriculum benchmark notes based on official MIT Sloan, Harvard Kennedy School, Carnegie Mellon, UC Berkeley and University of Michigan program materials.
+- Preserved 39 Master's programs, 194 courses, bilingual UI, unified career board and cross-disciplinary PhD destination.
+- No Social Life, Housing or Financial Life systems added.
+
+
+## 1.6.0 — Program-Specific Curriculum Tracks
+- Added program-specific elective pools for MFin, MFE, MSDS, MSAI, MSCS, MBA, MiM, MPP, MPA, MS Economics, MS Applied Economics, MSOR, HCI and Robotics.
+- Added 24 program-specific specialization electives covering corporate valuation, portfolio management, derivatives pricing, volatility, financial computing, data engineering, statistical learning, neural networks, reinforcement learning, generative AI, advanced systems, compilers, executive strategy, public policy evaluation, advanced economic theory, stochastic optimization, HCI studio and robot learning.
+- Program-specific courses are ordinary electives; they do not count toward Core unless explicitly included in the program Core Course Pool.
+- Added a Program-Specific Electives panel in the Academic Center to show optional courses for the selected Master's program.
+- Standardized all 39 program display names to conventional US graduate-degree wording, preserving stable internal IDs.
+- Expanded the course catalog from 176 to 194 records.
+- Preserved cross-disciplinary PhD application, Master's-only scope, bilingual UI and prior save compatibility.
+
+
+## 1.5.1 — Full Playthrough QA & Curriculum Audit Fixes
+- Played complete 18-month MFE and 24-month MPP routes using the actual game state and progression functions.
+- Fixed degree audit accounting so Core credits earned above the minimum threshold reduce the remaining elective-credit requirement; students are no longer forced to exceed the program's total credits when Core courses are selected in 3-credit increments.
+- Added FIN580, FIN585 and FIN586 to the MFE / quantitative-finance elective pool so finance electives are not incorrectly treated as cross-disciplinary bridge credits.
+- Added complete Chinese labels for all 39 Master's program titles and all 152 course titles.
+- Added regression coverage for batch registration, term progression, prerequisites, Core credits, elective credits, capstones, final GPA, transcript/CV, and program-specific MPP / AI course discovery.
+- Preserved Master's-only scope and the single cross-disciplinary PhD application route.
+
+
+## 1.5.0 — Academic Catalog Expansion
+- Standardized all 39 Master's program display names to conventional US graduate-degree wording while preserving stable internal IDs.
+- Expanded the course catalog from 76 to 152 records with 76 new discipline-specific graduate electives.
+- Added deeper course coverage in management, finance, financial engineering, economics, applied economics, computer science, AI, engineering, data science, statistics, operations research, policy, international affairs, public health, biostatistics, marketing, accounting, information systems, technology management, HCI, AI governance, cybersecurity, robotics, urban planning, education, social work, journalism, architecture, hospitality and environmental science.
+- Added new courses to matching program-family elective pools; they are ordinary electives and do not automatically count as Core.
+- Preserved existing Core Course Pool thresholds, cross-disciplinary PhD application route, bilingual interface and Master's-only scope.
+- No Social Life, Housing or Financial Life systems added.
+
+
+## 1.4.1 — Cross-disciplinary PhD and expanded Master's catalog
+- Consolidated Predoctoral Research Associate and Predoctoral Research Fellow into one general Predoctoral Research Associate opportunity.
+- Replaced discipline-specific doctoral tracks with one PhD Admission opportunity and a research-field selector.
+- Removed the same-Master's-family restriction for PhD applications. Eligibility now checks selected-field skills, transferable coursework or stronger skills, research evidence, writing sample, references and timing.
+- Added a regression case for MFE → PhD Economics through transferable quantitative coursework and research evidence.
+- Expanded the playable Master's catalog from 27 to 39 programs: HCI, AI, Cybersecurity, Robotics, Urban Planning, International Development, Education, Social Work, Journalism, Architecture, Hospitality Management and Environmental Science & Management.
+- Kept PhD as a post-Master's destination only. No playable doctoral stage was introduced.
+- Did not add Social Life, Housing or Financial Life systems.
+
+
+## 1.4.0 — Unified Career & Recruiting
+- Replaced separate Predoc, PhD and Industry sections with one flat, equal-status opportunity catalog.
+- Removed discipline-specific Finance PhD pathways from the user-facing catalog; PhD is represented as a general research-track destination with applicant-selected field.
+- Added 11 opportunities across research, further study, finance, consulting, technology, policy, engineering, marketing and entrepreneurship.
+- Added evidence-based eligibility checks using GPA, program-family bridge evidence, skills, research/work experience, references and writing samples.
+- Added a shared application process: Apply → Interview invitation → Interview → Offer / Rejection.
+- Added interview preparation as an action-point activity; communication, analytical, writing and leadership skills influence interview outcomes.
+- Added offer details for location, estimated compensation and contract, plus accept/decline decisions.
+- Kept post-Master's accepted offers separate from current employment and CV experience.
+- Preserved the Master's-only boundary: PhD is a post-Master's destination, not a playable degree stage.
+
+
+## 1.3.0 — Faculty-led course experience
+- Assign a course instructor to every registered course using its academic discipline.
+- Display instructor and teaching style in course registration and the active schedule.
+- Add course-level actions: attend class, submit up to three coursework items, and study independently.
+- Reflect instructor teaching quality, coursework scores, attendance and mastery in end-of-term grades.
+- Record instructor, attendance and coursework summary on the academic transcript.
+- Add optional 1–5 course feedback; aggregate student ratings appear in the Faculty Directory.
+- Preserve the flexible program Core Pool rule: only courses in the selected program's pool count toward Core credits. Course metadata alone never makes a course Core.
+- Preserve old-save compatibility and Master's-only scope.
+
+
+## 1.2.0 — Bilingual interface and academic / career workflow redesign
+- Added persistent Chinese / English language switching for the interface, including dynamic panels, modal content and common form labels.
+- Rebuilt course registration as a multi-select course planner: group courses by Core Pool, program / cross-disciplinary electives, and creative / lifestyle electives; validate prerequisites, duplicates, term credit caps and cross-disciplinary limits before batch registration.
+- Removed career aspirations from the Academic CV. The CV now reports actual education, research activity, active/completed appointments, completed coursework, skills and outputs only; future goals, applications and unaccepted offers are excluded.
+- Unified Predoc, PhD and Industry opportunities into one equal-format opportunity list with consistent eligibility and application controls. Doctoral opportunities use neutral “Doctoral Program” titles rather than a separate “Finance PhD” career track.
+- Changed the default career interest to open exploration; Predoc and PhD are independent post-Master's options, not a bundled route.
+- Preserved Master's-only scope and all existing save data.
+
+# Changelog
+
 ## 1.1.4 — Flexible Master's Core pools and elective separation
 - Replaced fixed, individually required Core lists with a selectable Core Course Pool for each Master's curriculum family.
 - Core completion is credit-based: students choose any eligible combination from their program's pool and meet the program's Core credit threshold; no need to complete every pool course.

@@ -1,0 +1,17 @@
+const fs=require('node:fs');const path=require('node:path');const assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..');const html=fs.readFileSync(path.join(root,'src','app-shell.html'),'utf8');
+assert.match(html,/data-msim-i18n/,'bilingual interface module must be included');
+assert.match(html,/window\.toggleLanguage=function\(\)/,'language switch must be available');
+assert.match(html,/localStorage\.setItem\('msim-language'/,'language preference must persist');
+assert.match(html,/function registerSelectedCourses\(\)/,'multi-select registration must exist');
+assert.match(html,/course-select/,'course catalog must use checkboxes');
+assert.match(html,/Add Selected Courses/,'registration must offer one batch action');
+assert.match(html,/const newBridge=/,'batch registration validates cumulative cross-field credits');
+const cv=html.slice(html.indexOf('function renderAcademicCV()'),html.indexOf('function renderTranscript()'));
+assert.doesNotMatch(cv,/S\.goal/,'CV must not show career aspirations as actual experience');
+assert.match(cv,/jobs=\(S\.jobs\|\|\[\]\)\.filter\(x=>\['active','completed'\]\.includes\(x\.status\)\)/,'CV must show only actual active/completed appointments');
+const pathways=html.slice(html.indexOf('function renderPathways()'),html.indexOf('function renderPredocPositions()'));
+assert.match(pathways,/All Opportunities/,'post-master opportunities must be presented in one list');
+assert.match(pathways,/CAREER_OPPORTUNITIES\.map\(renderOpportunityCard\)/,'Predoc, PhD and Industry must share one flat opportunity catalog');
+assert.doesNotMatch(pathways,/<h2>Predoc Opportunities<\/h2>|<h2>PhD Applications/,'no separate Predoc/PhD sections');
+console.log('1.2.0 smoke passed: bilingual UI, batch registration, factual CV and unified opportunity board.');

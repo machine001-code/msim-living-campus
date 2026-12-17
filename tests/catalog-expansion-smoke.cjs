@@ -1,0 +1,16 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'src','app-shell.html'),'utf8');
+const pMatch=html.match(/const PROGRAMS = \[([\s\S]*?)\n\];/),cMatch=html.match(/const COURSES = \[([\s\S]*?)\n\];/);
+assert.ok(pMatch&&cMatch);
+const PROGRAMS=Function(`return [${pMatch[1]}]`)(),COURSES=Function(`return [${cMatch[1]}]`)();
+const fMatch=html.match(/function familyTemplate\(f\)\{[\s\S]*?\n\}/);assert.ok(fMatch);
+const familyTemplate=Function(`return (${fMatch[0]})`)();
+assert.equal(PROGRAMS.length,39);assert.equal(COURSES.length,212);
+const baseMatch=html.match(/const enToZh=\{([\s\S]*?)\n \};/);assert.ok(baseMatch,'base bilingual dictionary must exist');const translations=Function(`return ({${baseMatch[1]}})`)();for(const m of html.matchAll(/Object\.assign\(enToZh,(\{[\s\S]*?\})\);/g)){Object.assign(translations,Function(`return (${m[1]})`)())}for(const p of PROGRAMS)assert.ok(translations[p.name],`missing Chinese program title: ${p.name}`);for(const c of COURSES)assert.ok(translations[c.name],`missing Chinese course title: ${c.name}`);const planMatch=html.match(/const PROGRAM_CORE_PLANS=(\{[\s\S]*?\});/);assert.ok(planMatch);const plans=Function(`return (${planMatch[1]})`)();for(const plan of Object.values(plans))assert.ok(translations[plan.focus],`missing Chinese curriculum focus: ${plan.focus}`);const qf=familyTemplate('quantfinance');for(const id of ['FIN580','FIN585','FIN586'])assert.ok(qf.electives.includes(id),`MFE Core/elective plan should include ${id} as an ordinary finance elective`);
+assert.ok(PROGRAMS.every(p=>/^Master|^MS /.test(p.name)||/^(MBA|MFE|MPP|MPA|MIA|MPH|MAcc|MEd|MSW|MEng|MIMS|MURP|MArch)/.test(p.name)), 'program display names should use recognizable degree naming');
+const ids=new Set(COURSES.map(c=>c.id));assert.equal(ids.size,COURSES.length);
+for(const fam of ['business','finance','quantfinance','economics','engineering','computer','datascience','analytics','operations','statistics','policy','international','publichealth','biostatistics','marketing','accounting','information','engmanagement','css','quantitativeecon']){
+ const tpl=familyTemplate(fam);assert.ok(tpl.electives.every(id=>ids.has(id)),`${fam}: elective pool references missing course`);
+}
+for(const id of ['MGT530','FIN580','QF520','ECON570','AECON520','COMP550','DATA530','OR510','STAT540','PPA580','HLT560','BIO510','MKT520','ACC520','INFO510','CSS510','QE520','INFO540','AI510','CYB510','ROB510','URP510','DEV510','EDU510','SW510','JOUR510','ARCH510','HOSP510','ENV510','MFIN580','MFIN585','MFE580','MFE585','MFE586','MSDS580','MSDS585','MSAI580','MSAI585','MSAI586','MSCS580','MSCS585','MBA580','MBA585','MIM580','MPP580','MPP585','MPA580','MSECON580','MSECON585','MSAE580','MSOR580','MSHCI580','MSROBOT580','MFIN580','MFE580','MFE585','MFE586','MSDS580','MSDS585','MSAI580','MSAI585','MSAI586','MSCS580','MSCS585','MBA580','MBA585','MIM580','MPP580','MPP585','MPA580','MSECON580','MSECON585','MSAE580','MSOR580','MSHCI580','MSROBOT580'])assert.ok(ids.has(id),`${id} should exist`);
+console.log("Catalog expansion passed: 39 standardized Masters titles, 212 courses, full Chinese title coverage and valid family elective pools.");

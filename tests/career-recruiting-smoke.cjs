@@ -1,0 +1,22 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),html=fs.readFileSync(path.join(root,'src','app-shell.html'),'utf8');
+const career=html.slice(html.indexOf('const CAREER_OPPORTUNITIES'),html.indexOf('function opportunityEligibility'));
+assert.equal((career.match(/type:'Predoc'/g)||[]).length,1,'Predoc roles should be consolidated into one research opportunity');
+assert.equal((career.match(/type:'PhD'/g)||[]).length,1,'PhD should have one generic application route');
+assert.match(career,/PhD Admission — Choose Your Research Field/);
+assert.match(html,/function phdFieldEvidence/);
+assert.match(html,/PHD_RESEARCH_FIELDS/);
+assert.match(html,/function renderPathways\(\).*?CAREER_OPPORTUNITIES\.map\(renderOpportunityCard\)/s);
+assert.doesNotMatch(html,/Doctoral Program — Finance|Doctoral Program — Economics/,'no discipline-specific doctoral programmes should be displayed');
+const script=[...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m=>!/\bsrc=/i.test(m[1])&&!/data-msim-bootstrap|data-msim-i18n/i.test(m[1])&&m[2].trim()).map(m=>m[2]).join('\n');
+const els=new Map();function el(id){if(!els.has(id))els.set(id,{id,value:'',innerHTML:'',textContent:'',files:[],style:{},classList:{add(){},remove(){},toggle(){},contains(){return false}},addEventListener(){},click(){},focus(){}});return els.get(id)}
+const document={getElementById:el,querySelector(){return el('q')},querySelectorAll(){return []},createElement(){return el('new')},body:el('body')};
+const store=new Map(),localStorage={getItem(k){return store.get(k)||null},setItem(k,v){store.set(k,v)},removeItem(k){store.delete(k)}};
+const context={document,console,Math,Date,JSON,localStorage,Blob:function(){},URL:{createObjectURL(){return''},revokeObjectURL(){}},FileReader:function(){},confirm(){return true},setTimeout(){},clearTimeout(){},globalThis:null};context.globalThis=context;
+vm.runInNewContext(`${script}\nglobalThis.__MSIM_API__={startGame,getState:()=>S,opportunityEligibility,applyOpportunity,CAREER_OPPORTUNITIES,PHD_RESEARCH_FIELDS};`,context,{timeout:5000});
+vm.runInNewContext(fs.readFileSync(path.join(root,'src/data-institutions.js'),'utf8'),context,{timeout:3000});
+const api=context.__MSIM_API__;el('universitySelect').value='bsim-campus-northbridge-institute-of-technology';el('programSelect').value='MFE';el('durationSelect').value='18';el('backgroundSelect').value='finance';el('playerName').value='Cross-field PhD QA';el('priorGpa').value='3.8';el('goalSelect').value='exploration';el('aidRate').value='0.25';
+api.startGame();const st=api.getState();st.month=15;st.ap=7;st.researchMonths=4;st.references.push({prof:'p_huang',strength:'Strong'});st.outputs.push({title:'Research Memo',type:'Research Memo'});st.writingSample=true;st.completed.push({courseId:'QNT510',earned:true,letter:'A',gpaPoints:4});for(const [k,v] of Object.entries({research:90,writing:85,quantitative:90,finance:70,economics:62,programming:75,communication:75,analytical:80,leadership:70}))st.skills[k]=v;
+const phd=api.CAREER_OPPORTUNITIES.find(x=>x.type==='PhD');assert.equal(api.opportunityEligibility(phd,'economics').ok,true,'MFE student with transferable quantitative coursework and research should be eligible for PhD Economics');
+api.applyOpportunity('phd_general','economics');assert.equal(st.applications.length,1);assert.equal(st.applications[0].researchField,'economics');assert.match(st.applications[0].title,/Economics/);
+console.log('Career/PhD passed: one Predoc role, one field-selectable PhD route, and cross-disciplinary MFE → PhD Economics eligibility.');

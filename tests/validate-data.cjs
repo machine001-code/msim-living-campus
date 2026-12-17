@@ -5,10 +5,13 @@ const assert = require('node:assert/strict');
 
 const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'src', 'app-shell.html'), 'utf8');
-const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter((m) => !/\bsrc=/i.test(m[1]) && !/data-msim-bootstrap/i.test(m[1]) && m[2].trim()).map((m) => m[2]);
+const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter((m) => !/\bsrc=/i.test(m[1]) && !/data-msim-bootstrap|data-msim-i18n/i.test(m[1]) && m[2].trim()).map((m) => m[2]);
 assert.equal(scripts.length, 1, 'Expected exactly one inline core application script in the source shell');
 const script = scripts.join('\n');
 new Function(script);
+const i18n = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].find((m) => /data-msim-i18n/i.test(m[1]));
+assert.ok(i18n, 'Bilingual language module must exist');
+new Function(i18n[2]);
 
 const elements = new Map();
 function element(id) {
@@ -61,8 +64,8 @@ assert.equal(institutionRegistry.sourceAudit.totalPlayableCampuses,16);
 assert.equal(institutionRegistry.institutions.filter((x) => x.msimProfile.programFamilies.includes('quantfinance')).length >= 1, true, 'At least one BSIM campus must support MFE');
 for (const program of data.PROGRAMS) assert.ok(institutionRegistry.institutions.some(c => c.msimProfile.programFamilies.includes(program.family)), `${program.id}: no BSIM campus offers this program family`);
 
-assert.equal(data.PROGRAMS.length, 27, 'Expected 27 program profiles');
-assert.equal(data.COURSES.length, 76, "Expected 76 course records including six enrichment electives and eleven creative arts courses");
+assert.equal(data.PROGRAMS.length, 39, 'Expected 39 program profiles');
+assert.equal(data.COURSES.length, 212, 'Expected 212 course records including the expanded discipline catalog');
 const enrichment = data.COURSES.filter(c => c.category === 'enrichment');
 assert.equal(enrichment.length, 6, 'Expected six optional campus-life enrichment electives');
 assert.ok(enrichment.every(c => c.family === 'life' && c.credits === 1 && c.workload <= 2), 'Enrichment electives must remain low-workload one-credit courses');
