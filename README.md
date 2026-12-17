@@ -4,7 +4,7 @@
 
 ## Current version
 
-- **Version 1.9.0 — 12-week course syllabi, discipline-specific assessments and full-playthrough QA.**
+- **Version 2.0.0 — 12-week course syllabi, discipline-specific assessments and full-playthrough QA.**
 - Persistent Chinese / English interface switch.
 - Multi-select course registration with Core Pool, program / cross-disciplinary electives, and creative / lifestyle electives; all program and course titles have Chinese labels.
 - Academic CV excludes career aspirations, unsubmitted applications and unaccepted offers; it shows actual education, research, work and output records.
@@ -36,3 +36,11 @@ Open `index.html` in a modern browser, or run `python3 -m http.server 4173`. Use
 - `docs/COURSE_SYLLABUS_1.9.md` — weekly syllabus, assessment design and grading model.
 
 - Every course has a 12-week syllabus, four scheduled assessments, professor-specific grading approach and recorded assessment feedback.
+
+
+## Bilingual localization — 2.0.0
+
+- Chinese and English dictionaries now cover all program and course titles, classroom assessments, career/research workflows, campus calendar, quests, achievements and campaigns.
+- English mode includes reverse translations for Chinese-origin interface copy and event descriptions.
+- Language preference is persisted locally and switching language does not restart or reset the current game.
+- See `docs/BILINGUAL_LOCALIZATION_2.0.md` for scope and QA coverage.

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.0.0 — Bilingual Localization Overhaul
+- Expanded Chinese and English localization across the main app shell, all 39 Master's program names, all 212 course titles, syllabus topics, reading labels, assessments and professor feedback.
+- Added complete translations for career and further-study opportunities, research positions, employment actions, application states, interview/offer messages, CV and transcript labels.
+- Localized the campus calendar, campus/cohort interface, quest board, achievement hall, campaign names, achievement titles and quest titles.
+- Added English translations for Chinese-origin event, achievement, quest, campaign and interface descriptions.
+- Added reverse dictionary generation so every English-to-Chinese mapping also has an English counterpart unless a preferred translation already exists.
+- Standardized ambiguous availability labels and added translations for toast messages, modal titles, form labels and empty states.
+- Validated stored language preference and preserved current game state when switching languages.
+- Added a dedicated bilingual localization regression suite covering all program/course titles and achievement/quest/campaign descriptions.
+- Preserved 39 Master's programs, 212 courses, Master's-only scope and all existing gameplay systems.
+
+
 ## 1.9.0 — Graduate Classroom Experience
 - Added 12-week topic and reading outlines to every course, adapted by discipline family.
 - Added discipline-specific Problem Set, Midterm, Group Project and Final assessment plans with weights totaling 100%.
