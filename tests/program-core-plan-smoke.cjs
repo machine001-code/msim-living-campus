@@ -26,7 +26,7 @@ for(const p of a.PROGRAMS){
 assert.notDeepEqual(a.PROGRAM_CORE_PLANS.MFE.core,a.PROGRAM_CORE_PLANS.MFIN.core);
 assert.notDeepEqual(a.PROGRAM_CORE_PLANS.MSAI.core,a.PROGRAM_CORE_PLANS.MSDS.core);
 assert.notDeepEqual(a.PROGRAM_CORE_PLANS.MPP.core,a.PROGRAM_CORE_PLANS.MPA.core);
-a.setProgram('MFE');assert.equal(a.courseInstructor(courses.get('MFE590')).id,'p_huang');
+a.setProgram('MFE');assert.equal(a.courseInstructor(courses.get('FIN690')).id,'p_huang');
 a.setProgram('MFIN');assert.equal(a.courseInstructor(courses.get('MFIN590')).id,'p_shah');
 a.setProgram('MSAI');assert.equal(a.courseInstructor(courses.get('AI590')).id,'p_patel');
 a.setProgram('MPP');assert.equal(a.courseInstructor(courses.get('PPA590')).id,'p_martinez');

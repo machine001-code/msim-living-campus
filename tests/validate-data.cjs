@@ -65,7 +65,7 @@ assert.equal(institutionRegistry.institutions.filter((x) => x.msimProfile.progra
 for (const program of data.PROGRAMS) assert.ok(institutionRegistry.institutions.some(c => c.msimProfile.programFamilies.includes(program.family)), `${program.id}: no BSIM campus offers this program family`);
 
 assert.equal(data.PROGRAMS.length, 39, 'Expected 39 program profiles');
-assert.equal(data.COURSES.length, 212, 'Expected 212 course records including the expanded discipline catalog');
+assert.equal(data.COURSES.length, 375, 'Expected 375 course records including the expanded discipline catalog');
 const enrichment = data.COURSES.filter(c => c.category === 'enrichment');
 assert.equal(enrichment.length, 6, 'Expected six optional campus-life enrichment electives');
 assert.ok(enrichment.every(c => c.family === 'life' && c.credits === 1 && c.workload <= 2), 'Enrichment electives must remain low-workload one-credit courses');

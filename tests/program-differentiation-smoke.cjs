@@ -11,13 +11,13 @@ for(const [program,ids] of Object.entries(a.PROGRAM_ELECTIVE_POOLS)){
  const prog=a.PROGRAMS.find(p=>p.id===program);assert.ok(prog,`${program} program exists`);
  a.setProgram(program);for(const id of ids){const c=course(id);assert.ok(c,`${id} course exists`);assert.equal(a.courseCategory(c,a.familyTemplate(prog.family)), 'elective',`${program}:${id} remains an ordinary elective`);assert.equal(a.courseAllowedForProgram(c,a.familyTemplate(prog.family)),true,`${program}:${id} should be registrable`);}
 }
-assert.ok(a.PROGRAM_ELECTIVE_POOLS.MFE.includes('MFE580'));assert.ok(a.PROGRAM_ELECTIVE_POOLS.MFIN.includes('MFIN580'));
-assert.ok(!a.PROGRAM_ELECTIVE_POOLS.MFIN.includes('MFE580'));
+assert.ok(a.PROGRAM_ELECTIVE_POOLS.MFE.includes('FIN680'));assert.ok(['FIN680','STAT680','CS680','MATH680','OR680','OR710','OR720','MATH670','FIN610','FIN615'].every(id=>a.PROGRAM_ELECTIVE_POOLS.MFE.includes(id)));assert.ok(!a.COURSES.some(c=>/^(?:MFE|QF)\d{3}$/.test(c.id)),'MFE is a degree program, not a course prefix');assert.ok(a.PROGRAM_ELECTIVE_POOLS.MFIN.includes('MFIN580'));
+assert.ok(!a.PROGRAM_ELECTIVE_POOLS.MFIN.includes('FIN680'));
 assert.ok(a.PROGRAM_ELECTIVE_POOLS.MPP.includes('MPP580'));
 assert.ok(a.PROGRAM_ELECTIVE_POOLS.MPA.includes('MPA580'));
 assert.ok(a.PROGRAM_ELECTIVE_POOLS.MSAI.includes('MSAI580'));
 assert.ok(!a.PROGRAM_ELECTIVE_POOLS.MSDS.includes('MSAI580'));
-a.setProgram('MFE');assert.equal(a.courseCategory(course('MFE580'),a.familyTemplate('quantfinance')),'elective');assert.equal(a.courseAllowedForProgram(course('MFE580'),a.familyTemplate('quantfinance')),true);
-a.setProgram('MFIN');assert.equal(a.courseCategory(course('MFE580'),a.familyTemplate('finance')),'bridge','a different program may take the course only as a capped cross-disciplinary elective');assert.equal(a.courseCategory(course('MFIN580'),a.familyTemplate('finance')),'elective');
-a.setProgram('MSAI');assert.equal(a.courseCategory(course('MSAI580'),a.familyTemplate('datascience')),'elective');a.setProgram('MSDS');assert.equal(a.courseCategory(course('MSAI580'),a.familyTemplate('datascience')),'bridge','another program’s dedicated specialization course is treated as a capped cross-disciplinary elective');
+a.setProgram('MFE');assert.equal(a.courseCategory(course('FIN680'),a.familyTemplate('quantfinance')),'elective');assert.equal(a.courseAllowedForProgram(course('FIN680'),a.familyTemplate('quantfinance')),true);
+a.setProgram('MFIN');assert.equal(a.courseCategory(course('FIN680'),a.familyTemplate('finance')),'bridge','a different program may take the course as an unrestricted general elective');assert.equal(a.courseCategory(course('MFIN580'),a.familyTemplate('finance')),'elective');assert.equal(a.courseAllowedForProgram(course('FIN680'),a.familyTemplate('finance')),true,'cross-department electives are not credit-capped');
+a.setProgram('MSAI');assert.equal(a.courseCategory(course('MSAI580'),a.familyTemplate('datascience')),'elective');a.setProgram('MSDS');assert.equal(a.courseCategory(course('MSAI580'),a.familyTemplate('datascience')),'bridge','another program’s dedicated specialization course is treated as a general cross-disciplinary elective');
 console.log('Program differentiation passed: specialization electives are correctly mapped and remain outside Core.');

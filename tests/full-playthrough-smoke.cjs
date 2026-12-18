@@ -14,13 +14,13 @@ function makeGame(programId,bg,goal='exploration',seed=21){
 }
 const g=makeGame('MFE','finance');const api=g.api,S=api.S();
 assert.equal(S.programId,'MFE');api.openRegistration(false);const reg=g.el('modalBody').innerHTML;
-assert.ok(reg.includes('QF510')&&reg.includes('FIN580'),'MFE should expose finance engineering electives');
-for(const id of ['QNT510','MATH510','FIN510','QF510'])assert.equal(api.registerCourse(id,true),true,`register ${id}`);
+assert.ok(reg.includes('MATH670')&&reg.includes('FIN580'),'MFE should expose finance engineering electives');
+for(const id of ['QNT510','MATH510','FIN510','MATH670'])assert.equal(api.registerCourse(id,true),true,`register ${id}`);
 assert.equal(S.enrolled.filter(e=>e.status==='in_progress').length,4);assert.equal(S.enrolled.filter(e=>e.termStart===1).reduce((n,e)=>n+3,0),12);
-api.attendCourse('QF510');api.submitCoursework('QF510');api.studyCourse('QF510');
-assert.equal(S.enrolled.find(e=>e.courseId==='QF510').attendanceCount,1);assert.equal(S.enrolled.find(e=>e.courseId==='QF510').courseworkScores.length,1);
-for(let m=0;m<5;m++)api.advanceMonth();assert.equal(S.month,6);assert.ok(S.completed.some(x=>x.courseId==='QF510'));assert.ok(api.gpa()>0);
-assert.ok(api.renderTranscript().includes('QF510'));assert.ok(api.renderAcademicCV().includes('Master of Financial Engineering'));
+api.attendCourse('MATH670');api.submitCoursework('MATH670');api.studyCourse('MATH670');
+assert.equal(S.enrolled.find(e=>e.courseId==='MATH670').attendanceCount,1);assert.equal(S.enrolled.find(e=>e.courseId==='MATH670').courseworkScores.length,1);
+for(let m=0;m<5;m++)api.advanceMonth();assert.equal(S.month,6);assert.ok(S.completed.some(x=>x.courseId==='MATH670'));assert.ok(api.gpa()>0);
+assert.ok(api.renderTranscript().includes('MATH670'));assert.ok(api.renderAcademicCV().includes('Master of Financial Engineering'));
 const mpp=makeGame('MPP','policy');mpp.api.openRegistration(false);assert.ok(mpp.el('modalBody').innerHTML.includes('PPA560'));assert.ok(mpp.el('modalBody').innerHTML.includes('PPA570'));
 const ai=makeGame('MSAI','engineering');ai.api.openRegistration(false);assert.ok(ai.el('modalBody').innerHTML.includes('AI510'));assert.ok(ai.el('modalBody').innerHTML.includes('AI520'));
 console.log('Full playthrough passed: MFE registration → attendance → coursework → study → term grading → transcript/CV; MPP and AI catalog discovery passed.');

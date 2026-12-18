@@ -6,7 +6,7 @@ assert.match(html,/localStorage\.setItem\('msim-language'/,'language preference 
 assert.match(html,/function registerSelectedCourses\(\)/,'multi-select registration must exist');
 assert.match(html,/course-select/,'course catalog must use checkboxes');
 assert.match(html,/Add Selected Courses/,'registration must offer one batch action');
-assert.match(html,/const newBridge=/,'batch registration validates cumulative cross-field credits');
+assert.doesNotMatch(html,/const newBridge=/,'cross-department electives are no longer blocked by an artificial 6-credit cap');
 const cv=html.slice(html.indexOf('function renderAcademicCV()'),html.indexOf('function renderTranscript()'));
 assert.doesNotMatch(cv,/S\.goal/,'CV must not show career aspirations as actual experience');
 assert.match(cv,/jobs=\(S\.jobs\|\|\[\]\)\.filter\(x=>\['active','completed'\]\.includes\(x\.status\)\)/,'CV must show only actual active/completed appointments');

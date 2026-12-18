@@ -15,20 +15,20 @@ const g=makeGame('MFE','finance',18),{api,S,el}=g;
 function enroll(ids){for(const id of ids)assert.equal(api.registerCourse(id,true),true,`could not register ${id} in month ${S.month}`)}
 function finishTerm(ids){const end={1:5,6:10,13:17}[S.month];for(let m=S.month;m<=end;m++){for(const id of ids)api.studyCourse(id);api.advanceMonth()}}
 // Capstone cannot be registered before Core completion or the final academic segment.
-api.openRegistration(false);assert.equal(api.registerCourse('MFE590',true),undefined);assert.ok(!S.enrolled.some(e=>e.courseId==='MFE590'));
+api.openRegistration(false);assert.equal(api.registerCourse('FIN690',true),undefined);assert.ok(!S.enrolled.some(e=>e.courseId==='FIN690'));
 // Term 1: 9 Core credits.
 g.select(['QNT510','MATH510','COMP510']);api.registerSelectedCourses();assert.equal(S.enrolled.filter(e=>e.status==='in_progress').length,3,'batch registration should add all selected courses together');finishTerm(['QNT510','MATH510','COMP510']);
-assert.equal(S.month,6);assert.equal(api.degreeAudit().coreCredits,9);assert.equal(api.degreeAudit().requiredElectiveCredits,18);assert.equal(api.registerCourse('MFE590',true),undefined,'capstone remains blocked before the final six-month segment');assert.ok(!S.enrolled.some(e=>e.courseId==='MFE590'));
+assert.equal(S.month,6);assert.equal(api.degreeAudit().coreCredits,9);assert.equal(api.degreeAudit().requiredElectiveCredits,18);assert.equal(api.registerCourse('FIN690',true),undefined,'capstone remains blocked before the final six-month segment');assert.ok(!S.enrolled.some(e=>e.courseId==='FIN690'));
 // Term 2: complete the quantitative finance foundations, then add electives.
-enroll(['FIN530','MATH520','QF520','QF530','FIN580']);finishTerm(['FIN530','MATH520','QF520','QF530','FIN580']);
+enroll(['FIN530','MATH520','FIN610','FIN615','FIN580']);finishTerm(['FIN530','MATH520','FIN610','FIN615','FIN580']);
 assert.equal(S.month,11);api.advanceMonth();api.advanceMonth();assert.equal(S.month,13);assert.equal(api.creditsEarned(),24);
 assert.equal(api.degreeAudit().coreCredits,15);assert.equal(api.degreeAudit().requiredElectiveCredits,15,'extra Core credits must offset elective credits, not make the degree exceed total credits');
 // Term 3: advanced derivatives elective, applied finance capstone and one final elective.
-enroll(['MFE590','MFE580','FIN586']);finishTerm(['MFE590','MFE580','FIN586']);
+enroll(['FIN690','FIN680','FIN586']);finishTerm(['FIN690','FIN680','FIN586']);
 assert.equal(S.month,18);assert.equal(api.creditsEarned(),36);
 const audit=api.degreeAudit();assert.equal(audit.graduated,true);assert.equal(audit.electiveCredits,15);assert.equal(audit.capstoneComplete,true);assert.ok(api.gpa()>=3.0);
 api.advanceMonth();assert.equal(S.graduated,true);
-assert.ok(api.renderTranscript().includes('MFE590'));assert.ok(api.renderAcademicCV().includes('Master of Financial Engineering'));
+assert.ok(api.renderTranscript().includes('FIN690'));assert.ok(api.renderAcademicCV().includes('Master of Financial Engineering'));
 // Check discipline-specific elective availability in other programmes.
 const mpp=makeGame('MPP','policy',24);mpp.api.openRegistration(false);assert.ok(mpp.el('modalBody').innerHTML.includes('PPA560'));assert.ok(mpp.el('modalBody').innerHTML.includes('PPA570'));
 const ai=makeGame('MSAI','engineering',18);ai.api.openRegistration(false);assert.ok(ai.el('modalBody').innerHTML.includes('AI510'));assert.ok(ai.el('modalBody').innerHTML.includes('AI520'));
