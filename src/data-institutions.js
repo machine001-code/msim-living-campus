@@ -3,6 +3,7 @@
   {
     "id": "bsim-campus-metropolitan-research-university",
     "name": "Metropolitan Research University",
+    "nameZh": "大都会研究型大学",
     "kind": "legacy_playable_campus",
     "source": "BSIM 1.6.0 · Campus30.schools",
     "fictional": true,
@@ -53,6 +54,7 @@
   {
     "id": "bsim-campus-lakeside-school-of-business",
     "name": "Lakeside School of Business",
+    "nameZh": "湖滨商学院",
     "kind": "legacy_playable_campus",
     "source": "BSIM 1.6.0 · Campus30.schools",
     "fictional": true,
@@ -89,6 +91,7 @@
   {
     "id": "bsim-campus-regional-research-university",
     "name": "Regional Research University",
+    "nameZh": "区域研究型大学",
     "kind": "legacy_playable_campus",
     "source": "BSIM 1.6.0 · Campus30.schools",
     "fictional": true,
@@ -131,6 +134,7 @@
   {
     "id": "bsim-campus-northbridge-institute-of-technology",
     "name": "Northbridge Institute of Technology",
+    "nameZh": "北桥理工大学",
     "kind": "legacy_playable_campus",
     "source": "BSIM 1.6.0 · Campus30.schools",
     "fictional": true,
@@ -172,6 +176,7 @@
   {
     "id": "bsim-campus-cedar-behavioral-science-university",
     "name": "Cedar Behavioral Science University",
+    "nameZh": "雪松行为科学大学",
     "kind": "legacy_playable_campus",
     "source": "BSIM 1.6.0 · Campus30.schools",
     "fictional": true,
@@ -209,6 +214,7 @@
   {
     "id": "bsim-campus-capital-policy-and-economics-university",
     "name": "Capital Policy & Economics University",
+    "nameZh": "首都政策与经济大学",
     "kind": "legacy_playable_campus",
     "source": "BSIM 1.6.0 · Campus30.schools",
     "fictional": true,
@@ -249,6 +255,7 @@
   {
     "id": "bsim-campus-harbor-graduate-school-of-management",
     "name": "Harbor Graduate School of Management",
+    "nameZh": "海港管理研究生院",
     "kind": "legacy_playable_campus",
     "source": "BSIM 1.6.0 · Campus30.schools",
     "fictional": true,
@@ -286,6 +293,7 @@
   {
     "id": "bsim-campus-prairie-comprehensive-university",
     "name": "Prairie Comprehensive University",
+    "nameZh": "草原综合大学",
     "kind": "legacy_playable_campus",
     "source": "BSIM 1.6.0 · Campus30.schools",
     "fictional": true,
@@ -326,6 +334,7 @@
   {
     "id": "bsim-campus-summit-interdisciplinary-university",
     "name": "Summit Interdisciplinary University",
+    "nameZh": "峰会跨学科大学",
     "kind": "legacy_playable_campus",
     "source": "BSIM 1.6.0 · Campus30.schools",
     "fictional": true,
@@ -376,6 +385,7 @@
   {
     "id": "bsim-campus-redwood-university",
     "name": "Redwood University",
+    "nameZh": "红杉大学",
     "profile": "innovation_entrepreneurship",
     "tags": [
       "entrepreneurship",
@@ -423,6 +433,7 @@
   {
     "id": "bsim-campus-crown-school-of-economics",
     "name": "Crown School of Economics",
+    "nameZh": "皇冠经济学院",
     "profile": "economic_theory_io",
     "tags": [
       "economic_theory",
@@ -463,6 +474,7 @@
   {
     "id": "bsim-campus-riverbend-agricultural-policy-university",
     "name": "Riverbend Agricultural & Policy University",
+    "nameZh": "河湾农业与政策大学",
     "profile": "agricultural_policy_applied_economics",
     "tags": [
       "agricultural_economics",
@@ -504,6 +516,7 @@
   {
     "id": "bsim-campus-atlantic-international-business-school",
     "name": "Atlantic International Business School",
+    "nameZh": "大西洋国际商学院",
     "profile": "international_business",
     "tags": [
       "international_business",
@@ -544,6 +557,7 @@
   {
     "id": "bsim-campus-granite-analytics-university",
     "name": "Granite Analytics University",
+    "nameZh": "格兰尼特数据分析大学",
     "profile": "statistics_data_science",
     "tags": [
       "statistics",
@@ -587,6 +601,7 @@
   {
     "id": "bsim-campus-willow-college-of-management",
     "name": "Willow College of Management",
+    "nameZh": "柳荫管理学院",
     "profile": "small_teaching_management",
     "tags": [
       "small_classes",
@@ -626,6 +641,7 @@
   {
     "id": "bsim-campus-meridian-university",
     "name": "Meridian University",
+    "nameZh": "子午线大学",
     "profile": "health_social_policy",
     "tags": [
       "health_economics",

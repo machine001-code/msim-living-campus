@@ -48,10 +48,16 @@
       addEvent(state,baseEvent(`finance-rent-${month}`,month,1,'Rent & living-cost review','finance','检查本月房租、生活费和现金流。',{priority:'normal'}));
       addEvent(state,baseEvent(`monthly-reflection-${month}`,month,27,'Monthly reflection','personal','回顾本月学业、研究、职业与生活安排。',{priority:'low'}));
       if(month===1)addEvent(state,baseEvent('campus-orientation',1,3,'Graduate orientation','campus','熟悉校园资源、院系服务和同届同学。',{priority:'high'}));
-      if(month===2||month===Math.ceil(duration/2))addEvent(state,baseEvent(`career-fair-${month}`,month,16,'Graduate career & internship fair','career','了解雇主、实习和全职招聘机会。',{kind:'activity',source:'generated',actionType:'career_fair',actionLabel:'Attend · 1 AP',priority:'high'}));
+      
       if(month===3||month===9||month===15||month===21)addEvent(state,baseEvent(`alumni-night-${month}`,month,19,'Alumni networking evening','career','与校友交流行业经验和职业路径。',{kind:'activity',source:'generated',actionType:'alumni_night',actionLabel:'Attend · 1 AP',priority:'normal'}));
       if(month===2||month===5||month===8||month===11||month===14||month===17||month===20||month===23)addEvent(state,baseEvent(`research-seminar-${month}`,month,12,'Faculty research seminar','research','参加研究报告，了解教授研究方向并建立学术联系。',{kind:'activity',source:'generated',actionType:'seminar',actionLabel:'Attend · 1 AP',priority:'normal'}));
       if(month===Math.max(4,Math.ceil(duration/2))||month===duration-2)addEvent(state,baseEvent(`research-showcase-${month}`,month,23,'Graduate research showcase','research','展示研究进展，寻找跨专业合作者和导师反馈。',{kind:'activity',source:'generated',actionType:'research_showcase',actionLabel:'Present / Attend · 1 AP',priority:'high'}));
+    }
+    for(const term of (terms||[])){
+      const fairMonth=Number(term.start)+1;
+      if(fairMonth<=duration)addEvent(state,baseEvent(`career-fair-${fairMonth}`,fairMonth,16,`${term.season} Graduate Career Fair`,'career','参加研究生职业招聘会，与雇主招聘人员交流、了解岗位并建立招聘联系。',{kind:'activity',source:'generated',actionType:'career_fair',actionLabel:'Attend Career Fair · 1 AP',priority:'high'}));
+      if(Number(term.start)>=1&&Number(term.start)<=duration)addEvent(state,baseEvent(`employer-info-${term.start}`,term.start,12,'Employer Information Sessions','career','参加下一场研究生职业招聘会前的雇主宣讲会。',{kind:'reminder',source:'generated',actionType:'career_recruiting',actionLabel:'Open Career Recruiting',priority:'normal'}));
+      const interviewMonth=Number(term.start)+2;if(interviewMonth<=duration)addEvent(state,baseEvent(`on-campus-interviews-${term.start}`,interviewMonth,18,'On-campus Recruiting Interview Week','career','校园招聘面试周：安排招聘会后续面试、准备案例与行为面试。',{kind:'reminder',source:'generated',actionType:'career_recruiting',actionLabel:'Open Career Recruiting',priority:'high'}));
     }
     for(const term of (terms||[])){
       addEvent(state,baseEvent(`term-registration-${term.start}`,term.start,2,`${term.label} · Course registration`,'academic','检查选课、先修要求、课程冲突和学分负担。',{priority:'high',actionType:'academics',actionLabel:'Open Academics'}));

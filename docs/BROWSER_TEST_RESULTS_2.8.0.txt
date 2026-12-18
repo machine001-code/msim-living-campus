@@ -1,0 +1,13 @@
+PASS Created a Master’s student and selected QNT510 through the real registration dialog
+PASS All 27 map labels retain English proper names in Chinese mode; statistics use consistent Chinese units
+PASS Library form supports real course selection and Chinese ↔ English toggling without losing form or game state
+PASS Study room participation consumes 1 AP and improves the selected course without extra credits
+PASS Mock interview preparation and participation produce three rubric scores and a bounded practice credit
+PASS Case project blocks presentation until prepared; only completion creates a separate Campus Projects CV entry
+PASS MFE student completes hospitality workshop; all four workflows preserve AP accounting and render clean bilingual activity pages
+PASS Future-month sessions cannot be attended early; cancellation works at zero AP and does not refund completed work
+PASS Actual JSON file import restores completed projects, reservations and CV evidence
+PASS A pre-2.8 save imports with empty new records and unchanged courses/cash
+PASS Continue saved journey restores a session without starting a new game
+PASS 390px mobile activity page has no horizontal overflow
+PASS No uncaught JavaScript exceptions across new-game, both languages, activities and save import

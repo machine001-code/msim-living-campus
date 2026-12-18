@@ -1,0 +1,60 @@
+
+> msim-living-campus@2.8.0 test
+> npm run build && node tests/validate-data.cjs && node tests/master-scope.cjs && node tests/enrichment-electives-smoke.cjs && node tests/creative-core-smoke.cjs && node tests/core-pool-smoke.cjs && node tests/runtime-smoke.cjs && node tests/feature-smoke.cjs && node tests/quest-v1.cjs && node tests/calendar-achievement-smoke.cjs && node tests/integration-smoke.cjs && node tests/standalone-smoke.cjs && node tests/v1-2-upgrade-smoke.cjs && node tests/course-experience-smoke.cjs && node tests/career-recruiting-smoke.cjs && node tests/catalog-expansion-smoke.cjs && node tests/full-degree-playtest.cjs && node tests/program-differentiation-smoke.cjs && node tests/program-core-plan-smoke.cjs && node tests/syllabus-assessment-smoke.cjs && node tests/bilingual-localization-smoke.cjs && node tests/university-phd-promo-smoke.cjs && node tests/department-registration-smoke.cjs && node tests/career-fair-smoke.cjs && node tests/section-registration-smoke.cjs && node tests/campus-buildings-smoke.cjs && node tests/campus-map-smoke.cjs && node tests/campus-programs-smoke.cjs && node tests/campus-programs-integration.cjs
+
+
+> msim-living-campus@2.8.0 build
+> node scripts/build-standalone.cjs
+
+Built standalone index.html with 13 local scripts and embedded theme CSS (1341394 bytes).
+Bundled scripts: src/systems/avatar.js, src/data-achievements.js, src/data-quests.js, src/data-campaigns.js, src/data-institutions.js, src/data-cohort.js, src/systems/achievement-engine.js, src/systems/quest-engine.js, src/systems/cohort-engine.js, src/systems/campus-calendar.js, src/ui/integration.js, src/systems/campus-programs.js, src/ui/campus-programs.js
+Data validation passed: 39 programs, 375 courses, 8 faculty, 7 RA roles, 5 TA/Grader roles, 16 BSIM campuses, 92 achievements, 42 quests, 24 cohort templates.
+Master-only scope passed: 39 playable master's programs; PhD remains a post-master pathway only.
+Master enrichment electives passed: six one-credit lifestyle electives integrated into the elective and transcript lifecycle.
+Creative courses are ordinary electives; Core completion is credit-threshold based.
+Per-program Core pools and Other Electives smoke passed.
+Runtime smoke passed: MFE → RA → Finance Predoc eligibility; GPA 3.68, research 5 months.
+Cross-disciplinary smoke passed: MEng → Independent Study → Finance RA → Finance Predoc eligibility; GPA 3.35, research 7 months.
+Feature smoke passed: deterministic avatars, 92 persistent achievements, 42 evidence-based quests, 7 campaigns, cohort relationships, clubs, events, alumni referrals, and cross-run ledger.
+Quest v1 tests passed: prerequisites, capacity, deadlines, expiry, abandonment, random draw, campaign stages and replay.
+Calendar & achievement smoke passed: per-run/permanent scopes, no point farming, v1 migration, academic dates, personal tasks, missed/perfect months, cohort sync, and calendar achievements.
+Integration smoke passed: unified avatar, BSIM-only campus selection, faculty and cohort avatars, campus clubs, quest completion, and Achievement Hall UI.
+Standalone smoke passed: 16 inline scripts, embedded CSS, 16 BSIM campuses, and bundled cohort engine.
+1.2.0 smoke passed: bilingual UI, batch registration, factual CV and unified opportunity board.
+Course experience passed: instructor assignment, attendance, coursework, grade integration, transcript metadata and professor feedback.
+Career/PhD passed: one Predoc role, one field-selectable PhD route, and cross-disciplinary MFE → PhD Economics eligibility.
+Catalog expansion passed: 39 standardized Masters titles, 375 courses, full Chinese title coverage and valid family elective pools.
+Full gameplay passed: MFE 18-month graduation and MPP 24-month graduation; MFE, MFin, MSAI and MPP specialization electives registered, graded and counted as ordinary elective credits.
+Program differentiation passed: specialization electives are correctly mapped and remain outside Core.
+Program-specific Core plans passed: 39 distinct degree plans, selectable Core pools, unique capstone mapping, and non-Core specialization electives.
+Syllabus experience passed: 12-week course outline, assessment weights, scheduled release, AP submission, professor grading, final grade and transcript assessment record.
+Bilingual localization passed: 39 programs, 375 courses, achievements/quests/campaigns, UI labels, English reverse translations and persistent language toggle.
+University names and doctoral promotion passed: 16 bilingual campus identities, English-only university names in both language modes, dropdown/preview/saves/CV/transcript, direct BSIM links in landing and career pages, and Master's-only scope preserved.
+University registration passed: 375 courses across 9 schools and 26 departments, separate Mathematics/Statistics and Hospitality school, advanced graduate and doctoral courses open to Master's students, searchable hierarchy and assumed-satisfied prerequisites.
+Career Fair passed: scheduled events, information sessions, booth visits, recruiter contacts, referrals, application-fit bonus and on-campus interview routing.
+Campus buildings and course sections passed: 2 sections/course, meeting times, rooms, instructors, seats, conflict prevention, seat release, legacy migration, weekly timetable and three-stage recruiting calendar.
+Campus building directory passed: 27 campus locations, all course sections mapped to their department buildings, realistic room labels, bilingual descriptions and specialist teaching spaces.
+Campus map passed: 27 mapped locations, six student-service destinations, bilingual directory, once-per-month AP visits and library/career/dining effects.
+PASS Legacy save gains additive state without changing grades, credits, AP or cash
+PASS Booking is free; no premature outcome or CV record
+PASS At most two active reservations and no duplicate monthly activity
+PASS Class conflicts and other reservations both block a slot
+PASS Cancel releases a seat, has no fee and no duplicate refund
+PASS Preparing then cancelling never returns AP or awards skills
+PASS Unknown tracks, slots and invalid months reject without charges
+PASS Graduates and times outside the degree cannot book or complete
+PASS Next-month reservations cannot be prepared or completed early
+PASS End-of-month expiration changes no skills, cash or credits
+PASS A completed session still occupies its monthly time window
+PASS No AP means no preparation/result and a retry remains possible
+PASS Library study requires a real enrolled course and rejects withdrawals
+PASS Completed study updates only its course, with no grades or CV item
+PASS Prepared case presentation produces one distinct non-credit project
+PASS Hospitality is open to MFE students but requires preparation
+PASS Newly introduced class conflict is rechecked before participation
+PASS Mock result is capped, single-use and industry-only
+PASS Technical practice requires a matching sector and expires after three months
+PASS Multiple valid practice records do not stack
+PASS JSON roundtrip retains bookings, results and IDs without duplicating awards
+Campus Programs: 21 state-machine checks passed.
+Campus Programs integration passed: completed-only CV, direct bilingual UI, real industry interview credit, PhD exclusion, single-use cap and saved records.

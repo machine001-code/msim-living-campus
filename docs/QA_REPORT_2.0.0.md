@@ -26,3 +26,6 @@
 - Existing save format and gameplay state remain unchanged by language switching.
 - 39 Master's programs, 212 courses, program-specific Core plans, unique capstones, career system and cross-disciplinary PhD destination are retained.
 - No undergraduate or playable doctoral stage added.
+
+
+Superseded by 2.0.1. The 2.0.1 release adds page-level localization coverage, dynamic data translations and word-boundary-aware matching. See `QA_REPORT_2.0.1.md`.

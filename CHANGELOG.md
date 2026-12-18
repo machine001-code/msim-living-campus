@@ -1,5 +1,142 @@
 # Changelog
 
+## 2.8.0 — Campus Reservations, Practice & Completed Projects
+- Added a bilingual Campus Activities page with study-room bookings, mock interviews, cross-school case challenges and hospitality operations workshops.
+- Separated reservation, preparation, participation, cancellation and expiration. Booking/cancellation is free; AP is spent only on preparation and participation.
+- Enforced two active reservations, one completion per activity per month, class/activity conflict checks, local simulated seat counts and current/next-month booking windows.
+- Completed activities retain their occupied time; cancelled activities release it. Completed results cannot be awarded twice.
+- Study sessions support a chosen enrolled course. Mock interview practice supplies a bounded, single-use, time-limited bonus to a matching industry interview, not PhD/Predoc admission.
+- Added a separate Campus Projects CV section for completed case and hospitality work; no automatic research output, employment, internship or degree-credit records.
+- Connected activities to the Library, Career Center, Harrison Hall and Whitmore Hotel Center map details.
+- Protected map/building proper names, directly localized statistics and new activity components, and fixed live language re-rendering with form-choice preservation.
+- Added an in-modal language toggle and a Continue Saved Journey entry point.
+- Made standalone version metadata derive from package.json.
+- Added 21 state-machine checks, application integration tests, and 13 Chromium playthrough checks with actual screenshots. Browser validation limitations are documented in QA_REPORT_2.8.0.md.
+- Preserved all existing Master's degree, course registration, teaching-space, career-fair and external BSIM systems. No GitHub deployment performed.
+
+
+## 2.7.0 — Interactive Campus Map & Student Services
+- Added a dedicated Campus Map navigation tab with a stylized, clickable campus plan.
+- Mapped all 21 academic buildings and added six university-wide student destinations.
+- Added University Library, Career Center, University Student Union, Campus Recreation Center, University Dining Hall and Graduate Residence Hall.
+- Added location detail modals with building names, campus zones, descriptions, facilities and department associations.
+- Extended the Campus Buildings directory to include campus-wide student services.
+- Added monthly campus visits costing 1 AP, with once-per-location-per-month limits.
+- Added student-life effects: library study, career-center networking, student-union connections, recreation, dining and graduate-residence recovery.
+- Added bilingual translations for campus map controls, zones, student services, facility descriptions and room names; proper building names remain English.
+- Added campus-map regression tests covering coordinates, pins, bilingual directory, AP costs, state effects and duplicate-visit prevention.
+- Preserved all existing 39 Master's programs, 375 courses, class sections, recruiting, CV, transcript and Master's-only scope.
+
+
+## 2.6.0 — Realistic Teaching Spaces (Not Every Class Is a Lab)
+- Replaced the lab-biased classroom classifier with course-pedagogy-based allocation.
+- Added a distinct teaching-format field: Lecture, Seminar, Case Discussion, Lab, Studio, Practicum and Workshop.
+- Kept teaching format separate from physical room type and campus building.
+- Added ordinary Lecture Room, Seminar Room, Classroom and Discussion Room options to every teaching building, alongside existing specialist spaces.
+- Added Computer Classroom and more realistic general teaching spaces for quantitative and computing departments.
+- Finance, accounting, management, marketing, mathematics, statistics, economics and Operations Research theory courses now default to ordinary classrooms/lecture halls/seminar rooms rather than labs.
+- Hospitality management and tourism theory courses use conference classrooms and seminar rooms; teaching kitchens and hotel training suites are reserved for hands-on practical courses.
+- Added Revenue Management Classroom and Demonstration Classroom; not every hospitality analytics or teaching session is classified as a lab.
+- Updated the Campus Buildings directory to distinguish general teaching spaces from specialist facilities.
+- Updated section picker and weekly timetable to show teaching format and room type separately.
+- Normalized old saved section room types and formats while preserving section IDs, time slots, instructors, room numbers and seat reservations.
+- Added regression coverage to ensure ordinary graduate courses are not incorrectly assigned labs.
+- Preserved 39 Master's programs, 375 courses, 9 Schools, 26 Departments, MFE cross-department curriculum, Career Fair and BSIM GitHub Pages integration.
+
+
+## 2.5.0 — Realistic Campus Buildings & Classrooms
+- Replaced synthetic department-prefix classroom labels such as `FIN 324` with named buildings and room numbers, e.g. `Harrison Hall, Room 324`.
+- Added 21 named academic buildings and specialist facilities across all nine Schools / Colleges.
+- Added building-to-department affiliation, campus zones, room types and building descriptions.
+- Section records now store building ID, building name, room number, floor, campus zone and room type.
+- Added a Campus Buildings & Classroom Directory accessible from course registration and the weekly timetable.
+- Updated section selectors and weekly timetable to show real building names and room numbers.
+- Added legacy-save migration for existing section room assignments.
+- Preserved class schedules, section capacity, conflict checks, Career Fair, 39 Master's programs and the 375-course catalog.
+
+
+## 2.4.0 — Class Sections, Timetable & Recruiting Cycle
+- Added two selectable class sections to every course, with recurring meeting days/times, classroom, instructor, capacity and remaining seats.
+- Added section selection to the multi-course registration workflow.
+- Added time-conflict detection across current enrollments and batch-selected courses.
+- Added seat reservation/release and legacy-save migration for section assignments.
+- Added a weekly Monday–Friday timetable to the Academic Center.
+- Expanded career recruiting into a three-stage academic-term cycle: information sessions, Graduate Career Fair and on-campus interview week.
+- Added interview-window month to recruiter-connected applications and generated Campus Calendar interview-week events.
+- Preserved English-only university proper names, department-owned course codes, MFE cross-department curriculum and Master's-only playable scope.
+
+
+## 2.3.0 — Department-Owned MFE Curriculum & Campus Recruiting
+- Removed player-facing Financial Rules and Design Principle text from the setup page.
+- University proper names now remain in canonical English regardless of interface language.
+- Added an independent Operations Research department under the College of Engineering.
+- Removed both MFE- and QF-prefixed course IDs. MFE course requirements now draw from Finance, Operations Research, Mathematics, Statistics and Computer Science departments.
+- Reassigned Numerical Methods for Financial Engineering to MATH670, Computational Finance & Monte Carlo Methods to FIN610, and Market Risk Analytics to FIN615.
+- Reassigned Advanced Derivatives Pricing to FIN680, Volatility Modeling to STAT680, High-Performance Computing for Finance to CS680, and the MFE capstone to FIN690.
+- Added MATH680, OR680, OR710, OR720 and OR810 for advanced and doctoral-level quantitative study.
+- Added semester-based Career Fairs, employer information sessions, booth visits, recruiter contacts, referrals and on-campus interview routing.
+- Integrated Graduate Career Fair dates into Campus Calendar; attending from either entry point updates the same event state.
+- Added save migration for recruiting state.
+
+
+## 2.2.0 — Real University Hierarchy & Advanced Graduate Catalog
+- Replaced the flat department list with a 3-level University → School / College → Department structure.
+- Added 9 Schools / Colleges and 25 academic departments.
+- Moved Accounting, Finance, Management & Organizations, Marketing and Business Analytics & Operations under the School of Business.
+- Made Mathematics and Statistics independent departments in the College of Arts & Sciences; Data Science is separate under Computing & Information.
+- Added dedicated School of Hospitality & Tourism Management, with separate Hospitality Management and Tourism departments.
+- Added independent International Affairs, Psychology, Environmental Studies, Information Systems & Cybersecurity, Education, Social Work, Biostatistics, Architecture and Journalism departments.
+- Expanded the catalog to 370 unique courses, including 25 advanced graduate courses (700-level) and 9 doctoral seminars (800-level) open to Master's students.
+- Rebuilt Course Registration to group courses by School and Department, with School, Department, Course Level and keyword filters.
+- Added explicit bilingual school, department, course-title and course-description display; added course-level badges and labels.
+- Preserved default-satisfied prerequisite policy, cross-school electives, 15-credit term cap, program Core rules and unique capstones.
+- Replaced local bundled BSIM copy with direct link to its GitHub Pages website: https://machine001-code.github.io/bsim-living-academia/
+- Kept MSIM Master's-only; doctoral seminars are elective courses, not a playable PhD stage.
+
+
+## 2.1.0 — Department-Based University Course Registration
+- Expanded the catalog from 212 to 284 courses with 72 new department electives.
+- Added 12 academic departments with bilingual names and six new courses each.
+- Added course search and department filters to the registration modal.
+- Added course code, department, credit, difficulty, workload, instructor and syllabus preview to course cards.
+- Added explicit bilingual display names and descriptions for new department courses; syllabus topics now use the active-language course title.
+- Changed registration so all prerequisite requirements are assumed satisfied by default; prerequisite history no longer blocks course selection, single registration or batch registration.
+- Removed the artificial 6-credit cross-disciplinary elective cap. Courses across departments count toward ordinary elective credits; the 15-credit term cap and degree audit remain.
+- Replaced the generic doctoral teaser with direct links to the bundled BSIM Business School Simulator from the landing and career pages.
+- Bundled the full BSIM 1.3 HTML simulator at `bsim/index.html`.
+- Preserved the 39 Master's programs, program-specific Core pools, unique capstones, CV, transcript, withdrawal system and Master's-only playable scope.
+
+
+## 2.0.3 — University Name Localization & Doctoral Preview
+- Added explicit Chinese display names for all 16 fictional campuses while preserving canonical English names and stable institution IDs.
+- Updated the campus selector and campus preview to use a dedicated language-aware proper-name resolver.
+- Stored both English and Chinese institution names in new saves; legacy saves resolve the correct localized name from their institution ID.
+- Updated the Dashboard, Profile, Academic CV and Transcript to display the university name in the active language.
+- Clarified that the 16 selectable institutions are fictional campuses.
+- Added a bilingual PhD-stage promotional banner to the landing page and post-Master's pathways page.
+- Added a doctoral-life preview modal covering advisors, dissertation research, qualifying exams, funding, publications and postdoctoral/industry/faculty destinations.
+- Kept the release Master's-only: doctoral life is advertised as a future expansion, while PhD applications remain a post-Master's destination.
+- Added a dedicated university-name and doctoral-promotion regression suite.
+
+
+## 2.0.2 — Fix Initial Screen and Acronym Corruption
+- Root cause: 39 Master's program IDs had accidentally been inserted as free-text translation keys, so acronyms such as MFE and MBA were replaced by unrelated curriculum-focus paragraphs wherever they appeared.
+- Removed all program-ID keys from the global localization dictionaries; academic abbreviations and identifiers remain intact.
+- Rewrote the entire initial character-creation screen with complete, sentence-level Chinese and English copy, including every field, dropdown option, scholarship option, explanatory note and feature summary.
+- Added bidirectional first-screen copy tests and a regression check that no program ID is used as a free-text translation key.
+- Corrected the standalone build script's stale 1.0.1 title and metadata; generated HTML now identifies as 2.0.2.
+- Preserved all existing gameplay systems, saves, 39 Master's programs and 212 courses.
+
+
+## 2.0.1 — Bilingual UI Repair
+- Reworked the localization layer after reviewing the mixed-language output in 2.0.0.
+- Converted the main dashboard, Academic Center, Research Hub, employment, career pathways, CV and transcript templates to canonical English source copy with complete Chinese translations.
+- Added translations for career opportunity titles and descriptions, RA/TA roles, PhD research fields, course descriptions, campus/cohort UI, calendar labels and dynamic messages.
+- Added word-boundary-aware trie matching so short English labels are not replaced inside unrelated words.
+- Added consistent bilingual calendar day labels and expanded regression coverage across all major pages and data modules.
+- Preserved the 39 Master's programs, 212 courses, all save data and all gameplay systems.
+
+
 ## 2.0.0 — Bilingual Localization Overhaul
 - Expanded Chinese and English localization across the main app shell, all 39 Master's program names, all 212 course titles, syllabus topics, reading labels, assessments and professor feedback.
 - Added complete translations for career and further-study opportunities, research positions, employment actions, application states, interview/offer messages, CV and transcript labels.

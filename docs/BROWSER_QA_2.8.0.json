@@ -1,0 +1,21 @@
+{
+  "release": "2.8.0",
+  "passed": 13,
+  "checks": [
+    "Created a Master’s student and selected QNT510 through the real registration dialog",
+    "All 27 map labels retain English proper names in Chinese mode; statistics use consistent Chinese units",
+    "Library form supports real course selection and Chinese ↔ English toggling without losing form or game state",
+    "Study room participation consumes 1 AP and improves the selected course without extra credits",
+    "Mock interview preparation and participation produce three rubric scores and a bounded practice credit",
+    "Case project blocks presentation until prepared; only completion creates a separate Campus Projects CV entry",
+    "MFE student completes hospitality workshop; all four workflows preserve AP accounting and render clean bilingual activity pages",
+    "Future-month sessions cannot be attended early; cancellation works at zero AP and does not refund completed work",
+    "Actual JSON file import restores completed projects, reservations and CV evidence",
+    "A pre-2.8 save imports with empty new records and unchanged courses/cash",
+    "Continue saved journey restores a session without starting a new game",
+    "390px mobile activity page has no horizontal overflow",
+    "No uncaught JavaScript exceptions across new-game, both languages, activities and save import"
+  ],
+  "browser_errors": [],
+  "method": "Chromium live DOM with generated standalone HTML injected using set_content and in-memory Storage adapter; network/file URL navigation restricted by sandbox. FileReader import tested. Not a GitHub Pages deployment test."
+}

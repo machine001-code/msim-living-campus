@@ -1,0 +1,9 @@
+{
+  "version": "2.8.0",
+  "standalone_sha256": "0666a3b45816f9a5041671d39187870d9d1fa0ca39ca36ca053256515b98a9df",
+  "node_suite": "passed",
+  "new_state_checks": 21,
+  "browser_scenarios_passed": 13,
+  "deployment": "Local files only. No remote repository or Pages deployment changed.",
+  "browser_scope": "Chromium live DOM with generated standalone HTML injected using set_content and in-memory Storage adapter; network/file URL navigation restricted by sandbox. FileReader import tested. Not a GitHub Pages deployment test."
+}

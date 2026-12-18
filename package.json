@@ -1,12 +1,13 @@
 {
   "name": "msim-living-campus",
-  "version": "2.0.0",
+  "version": "2.8.0",
   "private": true,
-  "description": "A browser-based master's-only life and academic career simulator.",
+  "description": "Master's university-life simulator with bilingual campus activities, reservations, interview practice, department courses and campus recruiting.",
   "scripts": {
-    "test": "npm run build && node tests/validate-data.cjs && node tests/master-scope.cjs && node tests/enrichment-electives-smoke.cjs && node tests/creative-core-smoke.cjs && node tests/core-pool-smoke.cjs && node tests/runtime-smoke.cjs && node tests/feature-smoke.cjs && node tests/quest-v1.cjs && node tests/calendar-achievement-smoke.cjs && node tests/integration-smoke.cjs && node tests/standalone-smoke.cjs && node tests/v1-2-upgrade-smoke.cjs && node tests/course-experience-smoke.cjs && node tests/career-recruiting-smoke.cjs && node tests/catalog-expansion-smoke.cjs && node tests/full-degree-playtest.cjs && node tests/program-differentiation-smoke.cjs && node tests/program-core-plan-smoke.cjs && node tests/syllabus-assessment-smoke.cjs && node tests/bilingual-localization-smoke.cjs",
+    "test": "npm run build && node tests/validate-data.cjs && node tests/master-scope.cjs && node tests/enrichment-electives-smoke.cjs && node tests/creative-core-smoke.cjs && node tests/core-pool-smoke.cjs && node tests/runtime-smoke.cjs && node tests/feature-smoke.cjs && node tests/quest-v1.cjs && node tests/calendar-achievement-smoke.cjs && node tests/integration-smoke.cjs && node tests/standalone-smoke.cjs && node tests/v1-2-upgrade-smoke.cjs && node tests/course-experience-smoke.cjs && node tests/career-recruiting-smoke.cjs && node tests/catalog-expansion-smoke.cjs && node tests/full-degree-playtest.cjs && node tests/program-differentiation-smoke.cjs && node tests/program-core-plan-smoke.cjs && node tests/syllabus-assessment-smoke.cjs && node tests/bilingual-localization-smoke.cjs && node tests/university-phd-promo-smoke.cjs && node tests/department-registration-smoke.cjs && node tests/career-fair-smoke.cjs && node tests/section-registration-smoke.cjs && node tests/campus-buildings-smoke.cjs && node tests/campus-map-smoke.cjs && node tests/campus-programs-smoke.cjs && node tests/campus-programs-integration.cjs",
     "serve": "python3 -m http.server 4173",
-    "build": "node scripts/build-standalone.cjs"
+    "build": "node scripts/build-standalone.cjs",
+    "test:browser": "python tests/browser-campus-programs.py"
   },
   "engines": {
     "node": ">=20"
